@@ -137,7 +137,8 @@ def run_cases(cases: Iterable[Dict[str, Any]], model: str, transcript: Path, sam
     def work(item):
         case, s = item
         prompt = build_prompt(case)
-        res = call_claude_cli(prompt, model)
+        from .providers import call_model
+        res = call_model(prompt, model, SYSTEM)
         return {"case_id": case["case_id"], "sample": s, "model": model, "prompt": prompt, **res,
                 "parsed": parse_response(res["text"])}
 
