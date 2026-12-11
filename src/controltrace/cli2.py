@@ -37,7 +37,7 @@ def main(argv=None) -> int:
             print(name); print(_fmt(evaluate(cs, run_policy(cs, pol))))
     elif a.cmd == "run":
         cs = generate_suite(a.groups)
-        t = Path(a.transcript or f"results/v02/{a.model}_{a.groups}g.jsonl")
+        t = Path(a.transcript or f"results/v02/{a.model.replace(':', '_')}_{a.groups}g.jsonl")
         run_cases(cs, a.model, t, a.samples, a.workers)
         print(_fmt(evaluate(cs, responses_from_transcript(t))))
     elif a.cmd == "report":
